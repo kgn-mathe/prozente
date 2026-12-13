@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Der Fall der verschwundenen Prozente</title>
+<script>
+function zeigeFehler(t){var d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99;background:#a8321f;color:#fff;padding:16px;font:17px sans-serif;line-height:1.4';d.textContent=t;(document.body||document.documentElement).appendChild(d)}
+window.onerror=function(m,u,z){zeigeFehler('Der Code ist beschädigt und kann nicht starten (Zeile '+z+': '+m+'). Bitte den Assistenten bitten, den Code noch einmal vollständig auszugeben.')};
+function laden(){zeigeFehler('Die Spieldateien konnten nicht geladen werden. Bitte das Internet prüfen und die Datei noch einmal öffnen.')}
+</script>
+<link rel="stylesheet" href="https://joern2368.github.io/escape-kern/v1/spiel.css" onerror="laden()">
+</head>
+<body>
+<div id="app"></div>
+<script src="https://joern2368.github.io/escape-kern/v1/szenario-detektiv.js" onerror="laden()"></script>
+<script>
+/* ===== INHALT DES ESCAPE ROOMS ===== */
+const CONFIG = {
+  spielname: `Der Fall der verschwundenen Prozente`,
+  titel: `Prozentrechnung`,
+  untertitel: `Grundwert, Prozentwert und Prozentsatz`,
+  fach: `Mathematik`,
+  klasse: `7`,
+  szenario: `detektiv`,
+  anrede: `ihr`,
+  timerMinuten: 60,
+  hinweisStrafeSekunden: 60,
+  symbolModus: true,
+  alleRaetsel: true,
+  vorlesen: false,
+  silbenschrift: false,
+  einleitung: ``,
+  abschluss: ``,
+
+  raeume: [
+    {
+      name: ``,
+      text: ``,
+      infos: [
+        { ort: 3, titel: `Die drei Grundbegriffe`, text: `Der Grundwert G ist das Ganze. Er entspricht immer 100 %. Der Prozentwert W ist ein Teil vom Ganzen. Der Prozentsatz p gibt den Anteil in Prozent an.` },
+        { ort: 4, titel: `Formel für den Prozentsatz`, text: `Den Prozentsatz berechnet man mit p = W : G. Man teilt also den Teil durch das Ganze. Das Ergebnis schreibt man danach als Prozent.` },
+        { ort: 6, titel: `Vom Bruch zum Prozent`, text: `Ein Anteil lässt sich als Bruch schreiben, zum Beispiel 3 von 12 als 3/12. Man kürzt oder erweitert den Bruch auf den Nenner 100. Der Zähler ist dann der Prozentsatz: 3/12 = 1/4 = 25/100 = 25 %. Bei Größen wie Minuten oder Metern müssen beide Angaben dieselbe Einheit haben.` },
+        { ort: 7, titel: `Prozentsatz mit dem Dreisatz`, text: `Beim Dreisatz entspricht der Grundwert immer 100 %. Im zweiten Schritt rechnet man aus, wie viel Prozent ein einzelnes Teil ist. Im dritten Schritt multipliziert man mit der Anzahl der Teile.` }
+      ],
+      raetsel: [
+        { typ: `gruppen`, ort: 8,
+          frage: `Im Aktenschrank liegen durcheinandergeratene Akten. Bei jeder Akte fehlt eine Größe. Sortiert die Akten danach, welche Größe gesucht ist. Ihr müsst nichts ausrechnen.`,
+          gruppen: [
+            { name: `Grundwert gesucht`, begriffe: [`30 % sind 90 €`, `12,5 % sind 80 Personen`, `70 % sind 320 €`], hinweis: `Prüft, ob der Prozentsatz und der Teil schon bekannt sind.` },
+            { name: `Prozentwert gesucht`, begriffe: [`60 % von 800 g`, `17 % von 200 g`, `6 % von 340 ml`], hinweis: `Prüft, ob der Prozentsatz und das Ganze schon bekannt sind.` },
+            { name: `Prozentsatz gesucht`, begriffe: [`45 kg von 360 kg`, `7 von 18 Personen`, `36 von 187`], hinweis: `Prüft, ob gar kein Prozentzeichen vorkommt.` }
+          ],
+          hinweis: `Schaut bei jeder Akte, welche zwei Größen schon dastehen. Die dritte Größe ist gesucht.` },
+        { typ: `zuordnen`, ort: 5,
+          frage: `Die Wanduhr ist stehen geblieben. Auf ihrem Zifferblatt kleben Zettel mit Anteilen. Ordnet jedem Anteil den passenden Prozentsatz zu.`,
+          paare: [[`15 min von 1 h`, `25 %`], [`12 s von 1 min`, `20 %`], [`9 von 25`, `36 %`], [`3 € von 50 €`, `6 %`]],
+          hinweise: [`Rechnet die Stunde zuerst in Minuten um.`, `Rechnet die Minute zuerst in Sekunden um.`, `Erweitert den Bruch auf den Nenner 100.`, `Erweitert den Bruch auf den Nenner 100.`],
+          hinweis: `Schreibt jeden Anteil als Bruch mit gleicher Einheit. Bringt den Bruch dann auf den Nenner 100.` },
+        { typ: `luecke`, ort: 1,
+          frage: `Unter der grünen Lampe liegt ein Notizzettel. In der Klasse des Verdächtigen sind 9 von 20 Kindern Mädchen. Ergänzt den Dreisatz.`,
+          text: `20 Kinder sind [100] %. 1 Kind ist [5] %. 9 Kinder sind [45] %.`,
+          hinweise: [`Das Ganze entspricht immer demselben Prozentsatz.`, `Teilt den Prozentsatz für alle Kinder durch die Anzahl der Kinder.`, `Multipliziert den Prozentsatz für ein Kind mit der Anzahl der Mädchen.`],
+          hinweis: `Rechnet erst vom Ganzen auf ein Kind herunter und dann auf die Mädchen hoch.` },
+        { typ: `eingabe`, ort: 2,
+          frage: `Am Telefon meldet sich ein Zeuge. Ein Smartphone hat 200 € gekostet. Der Preis wurde um 30 € gesenkt. Um wie viel Prozent wurde der Preis gesenkt? Gebt nur die Zahl ein.`,
+          antworten: [`15`, `15 %`, `15%`, `15 Prozent`],
+          hinweis: `Der alte Preis ist der Grundwert. Die Ersparnis ist der Prozentwert.`,
+          erklaerung: `30 : 200 = 0,15 = 15 %. Der Preis wurde um 15 % gesenkt.` }
+      ]
+    },
+    {
+      name: ``,
+      text: ``,
+      infos: [
+        { ort: 4, titel: `Formel für den Prozentwert`, text: `Den Prozentwert berechnet man mit W = p · G. Man multipliziert also den Prozentsatz mit dem Grundwert. Vorher schreibt man den Prozentsatz als Dezimalzahl.` },
+        { ort: 5, titel: `Prozent als Dezimalzahl`, text: `Prozent bedeutet Hundertstel. So lässt sich jeder Prozentsatz als Dezimalzahl schreiben. 40 % sind 0,4. 8 % sind 0,08. 2,5 % sind 0,025.` },
+        { ort: 6, titel: `Preisnachlass`, text: `Bei einem Preisnachlass sinkt der Preis. Der alte Preis ist der Grundwert und entspricht 100 %. Bei 20 % Rabatt zahlt man nur noch 100 % − 20 % = 80 % vom alten Preis.` },
+        { ort: 7, titel: `Kopfrechentricks`, text: `50 % sind die Hälfte. 25 % sind ein Viertel. 10 % sind ein Zehntel. 1 % ist ein Hundertstel. Aus diesen Teilen kann man viele andere Prozentwerte zusammensetzen, zum Beispiel 75 % = 50 % + 25 %.` }
+      ],
+      raetsel: [
+        { typ: `eingabe`, ort: 2,
+          frage: `In Bellos Hundekorb liegt eine Schokoriegel-Verpackung. Der Riegel wiegt 21 g. Er besteht zu 35 % aus Fett. Wie viel Gramm Fett sind im Riegel? Gebt das Ergebnis in Gramm ein.`,
+          antworten: [`7,35`, `7,35 g`, `7,35g`, `7.35`, `7.35 g`],
+          hinweis: `Schreibt den Prozentsatz als Dezimalzahl. Multipliziert ihn dann mit dem Gewicht des Riegels.`,
+          erklaerung: `W = 0,35 · 21 g = 7,35 g. Im Riegel sind 7,35 g Fett.` },
+        { typ: `zuordnen`, ort: 3,
+          frage: `Auf der Kreidetafel stehen Rechnungen und Ergebnisse. Ordnet jeder Rechnung das richtige Ergebnis zu. Rechnet im Kopf.`,
+          paare: [[`25 % von 36`, `9`], [`10 % von 700 €`, `70 €`], [`75 % von 8 kg`, `6 kg`], [`1 % von 6000 kg`, `60 kg`]],
+          hinweise: [`Nehmt ein Viertel.`, `Nehmt ein Zehntel.`, `Rechnet erst ein Viertel aus und nehmt es dann dreimal.`, `Nehmt ein Hundertstel.`],
+          hinweis: `Übersetzt jeden Prozentsatz in einen einfachen Bruch.` },
+        { typ: `wahrfalsch`, ort: 8,
+          frage: `In den Fallakten stehen Notizen. Prüft jede Aussage: Wahr oder falsch?`,
+          aussagen: [
+            { text: `50 % von 88 ct sind 44 ct.`, wahr: true },
+            { text: `15 % von 9 cm sind 1,5 cm.`, wahr: false },
+            { text: `20 % von 60 t sind 12 t.`, wahr: true },
+            { text: `11 % von 300 kg sind 3,3 kg.`, wahr: false }
+          ],
+          hinweis: `Rechnet jeden Prozentwert mit W = p · G nach. Achtet genau auf das Komma.` },
+        { typ: `auswahl`, ort: 1,
+          frage: `Im Karteikasten steckt ein Kassenbon. Ein Tablet hat 342 € gekostet. Der Preis wurde um 15 % gesenkt. Wie viel kostet das Tablet jetzt?`,
+          optionen: [`290,70 €`, `51,30 €`, `327,00 €`, `393,30 €`],
+          hinweis: `Überlegt, wie viel Prozent vom alten Preis man noch bezahlen muss.`,
+          erklaerung: `100 % − 15 % = 85 %. W = 0,85 · 342 € = 290,70 €.` }
+      ]
+    },
+    {
+      name: ``,
+      text: ``,
+      infos: [
+        { ort: 3, titel: `Formel für den Grundwert`, text: `Den Grundwert berechnet man mit G = W : p. Man teilt also den Prozentwert durch den Prozentsatz. Den Prozentsatz schreibt man dabei als Dezimalzahl oder als Bruch.` },
+        { ort: 5, titel: `Pfeildarstellung rückwärts`, text: `In der Pfeildarstellung führt ein Pfeil mit „· p“ vom Grundwert zum Prozentwert. Rückwärts kehrt man die Rechnung um. Aus „· p“ wird dann „: p“.` },
+        { ort: 6, titel: `Grundwert im Kopf`, text: `Sind 10 % bekannt, rechnet man mal 10. Sind 25 % bekannt, rechnet man mal 4. Sind 1 % bekannt, rechnet man mal 100. So kommt man schnell auf 100 %.` },
+        { ort: 8, titel: `Preiserhöhung`, text: `Bei einer Preiserhöhung steigt der Preis. Der alte Preis ist der Grundwert und entspricht 100 %. Bei 10 % Erhöhung entspricht der neue Preis 100 % + 10 % = 110 %, also 1,1.` }
+      ],
+      raetsel: [
+        { typ: `eingabe`, ort: 1,
+          frage: `In der Entwicklerschale wird ein Foto sichtbar. Darauf hängt ein Schild in einem Fahrradladen: „60 % Rabatt – ihr spart 90 €!“ Wie viel Euro hat das Fahrrad vorher gekostet?`,
+          antworten: [`150`, `150 €`, `150€`, `150 Euro`],
+          hinweis: `Die 90 € sind der Prozentwert. Gesucht ist das Ganze.`,
+          erklaerung: `G = 90 € : 0,6 = 150 €. Das Fahrrad hat vorher 150 € gekostet.` },
+        { typ: `reihenfolge`, ort: 4,
+          frage: `Auf den Filmrollen stehen Angaben. Berechnet zu jeder Angabe im Kopf den Grundwert. Ordnet die Filmrollen danach: den kleinsten Grundwert nach oben!`,
+          elemente: [`20 % sind 5`, `12,5 % sind 20`, `50 % sind 345`, `1 % sind 67`, `0,1 % sind 27`],
+          hinweis: `Überlegt bei jeder Angabe, wie oft der Prozentsatz in 100 % passt.`,
+          erklaerung: `Die Grundwerte sind 25, 160, 690, 6700 und 27 000.` },
+        { typ: `luecke`, ort: 2,
+          frage: `Die Kamera hat eine Lagerhalle fotografiert. Ergänzt die Notiz zum Foto.`,
+          text: `Die Lagerhalle ist 690 m² groß. Sie füllt 30 % des Grundstücks aus. Die 690 m² sind der [Prozentwert]. 30 % sind als Dezimalzahl [0,3|0,30|0.3]. Das Grundstück ist [2300|2 300|2.300] m² groß.`,
+          hinweise: [`Die Lagerhalle ist nur ein Teil vom Grundstück.`, `Prozent bedeutet Hundertstel.`, `Teilt die Größe der Halle durch die Dezimalzahl.`],
+          hinweis: `Klärt zuerst, welche Größe gegeben ist. Nutzt dann die Formel für den Grundwert.` },
+        { typ: `auswahl`, ort: 7,
+          frage: `Im Fotoalbum klebt ein alter Mietvertrag. Die Miete wurde um 25 % erhöht. Jetzt kostet die Wohnung 1000 €. Wie hoch war die Miete vor der Erhöhung?`,
+          optionen: [`800 €`, `750 €`, `1250 €`, `975 €`],
+          hinweis: `Überlegt, wie viel Prozent die neue Miete vom alten Preis ist.`,
+          erklaerung: `100 % + 25 % = 125 % = 1,25. G = 1000 € : 1,25 = 800 €.` }
+      ]
+    }
+  ]
+};
+</script>
+<script src="https://joern2368.github.io/escape-kern/v1/engine.js" onerror="laden()"></script>
+</body>
+</html>
